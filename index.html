@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StrideLock — Earn Your Screen Time</title>
+<meta name="description" content="A native iOS digital wellbeing app where you earn temporary screen time unlocks through walking steps, mindful breathing, or outdoor photos. 100% on-device." />
+<style>
+  :root {
+    --bg: #F5F6F9;
+    --surface: #FFFFFF;
+    --soft: #EEF0F5;
+    --ink1: #181B22;
+    --ink2: #5C6370;
+    --ink3: #8A92A0;
+    --coral: #E66B4C;
+    --coral-soft: #FDF0EC;
+    --sage: #3D9E6C;
+    --sage-soft: #EAF6EF;
+    --sky: #5A8DEE;
+    --sky-soft: #EEF3FD;
+    --shadow: 0 12px 32px rgba(24, 33, 56, 0.06), 0 1px 3px rgba(24, 33, 56, 0.04);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+    --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: var(--font);
+    color: var(--ink1);
+    background:
+      radial-gradient(900px 520px at 85% 0%, rgba(230, 107, 76, 0.09), transparent 65%),
+      radial-gradient(800px 480px at 10% 15%, rgba(90, 141, 238, 0.08), transparent 60%),
+      var(--bg);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 26px 0;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; color: var(--ink1); }
+  .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #F3967D, var(--coral)); box-shadow: 0 3px 10px rgba(230,107,76,0.4); }
+  nav { display: flex; gap: 22px; align-items: center; font-size: 14px; }
+  nav a { color: var(--ink2); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--ink1); }
+
+  .hero { text-align: center; padding: 56px 0 64px; }
+  .pill {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--coral); background: var(--coral-soft);
+    padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+  }
+  h1 { font-size: clamp(38px, 6vw, 62px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.06; max-width: 720px; margin: 0 auto; }
+  .lead { font-size: 18px; color: var(--ink2); max-width: 580px; margin: 18px auto 32px; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 15px 28px; border-radius: 999px; border: none; text-decoration: none;
+    background: linear-gradient(180deg, #EE7E61 0%, var(--coral) 100%);
+    color: #fff; font-weight: 600; font-size: 15px;
+    box-shadow: 0 10px 24px rgba(230, 107, 76, 0.28);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 15px 26px; border-radius: 999px; text-decoration: none;
+    background: rgba(255,255,255,0.85); color: var(--ink1); font-weight: 600; font-size: 15px;
+    border: 1px solid rgba(24,27,34,0.1);
+  }
+
+  .calc-card {
+    max-width: 640px; margin: 44px auto 0;
+    background: var(--surface); border-radius: 28px; padding: 28px;
+    box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.95);
+    text-align: left;
+  }
+  .calc-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; margin: 22px 0 8px; accent-color: var(--coral); cursor: pointer; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; padding: 24px 0 64px; }
+  .card {
+    background: var(--surface); border-radius: 24px; padding: 24px;
+    box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.95);
+  }
+  .card h3 { font-size: 18px; font-weight: 700; margin: 12px 0 6px; letter-spacing: -0.02em; }
+  .card p { font-size: 14px; color: var(--ink2); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+
+  footer {
+    border-top: 1px solid rgba(24,27,34,0.08);
+    padding: 28px 0 48px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font-size: 13px; color: var(--ink2);
+  }
+  footer a { color: var(--ink2); text-decoration: none; margin-left: 16px; }
+  footer a:hover { color: var(--ink1); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="index.html"><span class="logo-dot"></span>STRIDELOCK</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">iOS 17+ · Apple Watch · 100% On-Device</span>
+      <h1>Earn your<br/>screen time.</h1>
+      <p class="lead">Stop tapping “Ignore Limit.” Walk 200 steps, take a 60-second mindful breath, or capture the sky to earn 15 more minutes — with automatic Dynamic Island relock.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="#features">Download on the App Store</a>
+        <a class="btn-ghost" href="support.html">How It Works</a>
+      </div>
+
+      <div class="calc-card">
+        <div class="calc-top">
+          <div>
+            <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:var(--ink3); text-transform:uppercase;">Daily Scrolling</div>
+            <div class="mono" style="font-size:40px; font-weight:700;"><span id="hrs">4.5</span> <span style="font-size:15px; color:var(--ink2); font-weight:500;">hrs/day</span></div>
+          </div>
+          <div style="text-align:right;">
+            <div class="mono" style="font-size:28px; font-weight:700; color:var(--coral);"><span id="days">68</span> days</div>
+            <div style="font-size:12px; color:var(--ink2);">lost every single year</div>
+          </div>
+        </div>
+        <input type="range" min="1" max="10" step="0.5" value="4.5" oninput="document.getElementById('hrs').textContent=parseFloat(this.value).toFixed(1); document.getElementById('days').textContent=Math.round(this.value*365/24);" />
+        <div style="font-size:12.5px; color:var(--ink2);">StrideLock replaces mindless impulses with healthy physical momentum.</div>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <span class="tag" style="background:var(--coral-soft); color:var(--coral);">ACTION TO UNLOCK</span>
+        <h3>Walk, Breathe, or Touch Grass</h3>
+        <p>Anti-shake CoreMotion step verification, foreground-enforced 60s mindful breathing, and 100% offline Apple Vision outdoor recognition.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--sage-soft); color:var(--sage);">PROCESS-INDEPENDENT</span>
+        <h3>Dynamic Island Auto-Relock</h3>
+        <p>Watch your earned 15 minutes count down on the Dynamic Island. Even if you close StrideLock, system extensions reliably relock at 00:00.</p>
+      </div>
+      <div class="card">
+        <span class="tag" style="background:var(--sky-soft); color:var(--sky);">PRIVACY FIRST</span>
+        <h3>100% On-Device Architecture</h3>
+        <p>No account required, no browsing history uploaded, no ad trackers. Powered natively by Apple Screen Time, CoreMotion, and iCloud Private DB.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 StrideLock. All rights reserved.</span>
+      <div>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms (EULA)</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
